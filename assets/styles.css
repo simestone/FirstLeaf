@@ -220,3 +220,61 @@ main.container {
   outline: none;
   border-color: var(--accent);
 }
+
+:root{
+    --btt-size: 48px;              /* button diameter */
+    --btt-radius: 999px;           /* fully rounded */
+    --btt-bg: rgba(16,16,16,.85);  /* background color */
+    --btt-fg: #fff;                /* icon color */
+    --btt-shadow: 0 8px 24px rgba(0,0,0,.25);
+    --btt-offset: 16px;            /* distance from edges */
+    --btt-z: 9999;
+    --btt-fade-ms: 220ms;          /* fade/slide duration */
+    --btt-scale: .96;              /* scale when hiding */
+  }
+  @media (prefers-reduced-motion: reduce){
+    :root{ --btt-fade-ms: 0ms; }
+    html{ scroll-behavior: auto; }
+  }
+
+  .back-to-top{
+    position: fixed;
+    right: calc(var(--btt-offset) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--btt-offset) + env(safe-area-inset-bottom, 0px));
+    width: var(--btt-size);
+    height: var(--btt-size);
+    border: none;
+    border-radius: var(--btt-radius);
+    background: var(--btt-bg);
+    color: var(--btt-fg);
+    display: grid;
+    place-items: center;
+    box-shadow: var(--btt-shadow);
+    cursor: pointer;
+    z-index: var(--btt-z);
+    opacity: 0;
+    transform: translateY(10px) scale(var(--btt-scale));
+    transition: opacity var(--btt-fade-ms) ease,
+                transform var(--btt-fade-ms) ease;
+    pointer-events: none; 
+    -webkit-tap-highlight-color: transparent;
+  }
+  .back-to-top svg{ display:block; }
+
+  .back-to-top-button {
+    background-color: white;
+  }
+  .back-to-top.show{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .back-to-top:focus-visible{
+    outline: 3px solid #8ecae6; outline-offset: 3px;
+  }
+  .back-to-top:hover{ filter: brightness(1.1); }
+  .back-to-top:active{ transform: translateY(1px) scale(.98); }
+
+  @media (max-width: 600px){
+    :root{ --btt-size: 56px; }
+  }

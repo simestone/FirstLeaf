@@ -140,4 +140,52 @@ function boot() {
   fetchContributors();
 }
 
+(function(){
+    const btn = document.getElementById('backToTop');
+    const threshold = 100;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let ticking = false;
+    function onScroll(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const show = window.scrollY > threshold;
+        btn.classList.toggle('show', show);
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('load', onScroll, { once: true });
+
+    function toTop(){
+      if (reduce) {
+        window.scrollTo(0, 0);
+        return;
+      }
+      try {
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        
+        const start = window.scrollY;
+        const duration = 400;
+        const startTime = performance.now();
+        function step(now){
+          const t = Math.min(1, (now - startTime)/duration);
+          const eased = t<.5 ? 2*t*t : -1+(4-2*t)*t; 
+          window.scrollTo(0, Math.round(start*(1-eased)));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
+
+    
+    btn.addEventListener('click', toTop);
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toTop(); }
+    });
+  })();
+
 boot();
